@@ -1,0 +1,26 @@
+# Вне docker-контекста: образу нужны только requirements.txt, app/ и miniapp/
+# VCS и служебное
+.git/
+.gitignore
+
+# Виртуальные окружения и кэши инструментов
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Секреты и локальные данные
+.env
+data/
+*.db
+
+# Тесты и инструментальные файлы
+tests/
+requirements-dev.txt
+uv.lock
+
+# Документы проекта/курса
+spec.md
+AGENTS.md
+request.txt

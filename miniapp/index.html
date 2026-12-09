@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!--
+  Прототип интерфейса Telegram Mini App «Планировщик путешествий».
+  Статичный кликабельный макет для согласования (spec.md §10).
+  Без бэкенда, сборки и внешних ресурсов: styles.css + app.js рядом.
+-->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>✈️ Планировщик путешествий — прототип Mini App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="frame">
+    <div class="phone" id="phone">
+
+      <!-- ============ 01: Главная ============ -->
+      <section class="screen is-active" id="screen-home" aria-label="Главная">
+        <header class="appbar">
+          <span class="appbar__spacer" aria-hidden="true"></span>
+          <h1 class="appbar__title">✈️ Планировщик путешествий</h1>
+          <button class="icon-btn theme-toggle" type="button" aria-label="Переключить тему">🌓</button>
+        </header>
+        <div class="content">
+          <p class="hint">Telegram Mini App · статичный прототип интерфейса (демо)</p>
+
+          <button class="btn btn--primary btn--big btn--block" type="button" data-nav="screen-survey">
+            🎯 Спланировать поездку
+          </button>
+
+          <h2 class="section-title">Мои поездки</h2>
+          <div class="rail">
+            <article class="trip-card" data-demo-toast>
+              <div class="trip-photo ph--tokyo" aria-hidden="true"><span>🗼</span></div>
+              <div class="trip-body">
+                <h3>Токио, 7 дней</h3>
+                <p class="muted">создана 02.12.2026</p>
+                <span class="badge badge--budget">~150–200 тыс ₽ (оценка)</span>
+              </div>
+            </article>
+            <article class="trip-card" data-demo-toast>
+              <div class="trip-photo ph--sochi" aria-hidden="true"><span>🌴</span></div>
+              <div class="trip-body">
+                <h3>Сочи, 5 дней</h3>
+                <p class="muted">создана 28.11.2026</p>
+                <span class="badge badge--budget">~45–70 тыс ₽ (оценка)</span>
+              </div>
+            </article>
+          </div>
+          <p class="hint">Карточки-заглушки: в демо данные захардкожены.</p>
+        </div>
+      </section>
+
+      <!-- ============ 02: Анкета ============ -->
+      <section class="screen" id="screen-survey" aria-label="Анкета">
+        <header class="appbar">
+          <button class="icon-btn" type="button" data-nav="screen-home" aria-label="Назад на главную">‹</button>
+          <h1 class="appbar__title">Новая поездка</h1>
+          <button class="icon-btn theme-toggle" type="button" aria-label="Переключить тему">🌓</button>
+        </header>
+        <div class="content">
+          <div class="progress-wrap">
+            <span class="progress-label" id="survey-progress-label">Шаг 1 из 7</span>
+            <div class="progress" id="survey-progress" role="progressbar"
+                 aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
+              <div class="progress__fill" id="survey-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Шаг 1: направление -->
+          <div class="survey-step" data-step="1">
+            <h2 class="q">🧭 Куда хочется?</h2>
+            <div class="chips">
+              <button class="chip chip--selected" type="button">🌍 Предложи варианты</button>
+              <button class="chip" type="button">🏙 Города и культура</button>
+              <button class="chip" type="button">🏖 Тёплые моря</button>
+              <button class="chip" type="button">🏔 Горы</button>
+              <button class="chip" type="button">🌲 Природа</button>
+            </div>
+          </div>
+
+          <!-- Шаг 2: длительность -->
+          <div class="survey-step" data-step="2" hidden>
+            <h2 class="q">📅 Длительность поездки</h2>
+            <div class="chips">
+              <button class="chip" type="button">3–5 дней</button>
+              <button class="chip chip--selected" type="button">7 дней</button>
+              <button class="chip" type="button">10–14 дней</button>
+              <button class="chip" type="button">Своё число</button>
+            </div>
+          </div>
+
+          <!-- Шаг 3: бюджет -->
+          <div class="survey-step" data-step="3" hidden>
+            <h2 class="q">💰 Бюджет на человека</h2>
+            <p class="hint">Без учёта билетов; всё равно пересчитаем по марше́рту.</p>
+            <div class="chips">
+              <button class="chip" type="button">До 50 тыс ₽</button>
+              <button class="chip chip--selected" type="button">50–100 тыс ₽</button>
+              <button class="chip" type="button">100–200 тыс ₽</button>
+              <button class="chip" type="button">Не ограничен</button>
+            </div>
+          </div>
+
+          <!-- Шаг 4: состав -->
+          <div class="survey-step" data-step="4" hidden>
+            <h2 class="q">👥 Кто едет?</h2>
+            <div class="chips">
+              <button class="chip" type="button">Один</button>
+              <button class="chip chip--selected" type="button">Пара</button>
+              <button class="chip" type="button">Семья с детьми</button>
+              <button class="chip" type="button">Компания</button>
+            </div>
+          </div>
+
+          <!-- Шаг 5: интересы (мультивыбор) -->
+          <div class="survey-step" data-step="5" hidden>
+            <h2 class="q">🎯 Интересы</h2>
+            <p class="hint">Можно выбрать несколько — ИИ соберёт маршрут под них.</p>
+            <div class="chips" data-multi>
+              <button class="chip" type="button">Пляж</button>
+              <button class="chip" type="button">Природа/хайкинг</button>
+              <button class="chip chip--selected" type="button">Архитектура</button>
+              <button class="chip chip--selected" type="button">Музеи</button>
+              <button class="chip chip--selected" type="button">Гастрономия</button>
+              <button class="chip" type="button">Активный отдых</button>
+              <button class="chip" type="button">Шопинг</button>
+              <button class="chip" type="button">Ночная жизнь</button>
+            </div>
+          </div>
+
+          <!-- Шаг 6: темп -->
+          <div class="survey-step" data-step="6" hidden>
+            <h2 class="q">⚡ Темп поездки</h2>
+            <div class="chips">
+              <button class="chip" type="button">🔥 Насыщенный</button>
+              <button class="chip chip--selected" type="button">🚶 Умеренный</button>
+              <button class="chip" type="button">😌 Спокойный</button>
+            </div>
+          </div>
+
+          <!-- Шаг 7: особые пожелания -->
+          <div class="survey-step" data-step="7" hidden>
+            <h2 class="q">📝 Особые пожелания</h2>
+            <p class="hint">Визы, дети, здоровье, «без ночных переездов» — что важно учесть.</p>
+            <textarea class="notes-input" placeholder="Например: без ночных переездов, нужна детская кроватка…"></textarea>
+          </div>
+
+          <div class="survey-nav">
+            <button class="btn btn--secondary" id="survey-prev" type="button">⬅️ Назад</button>
+            <button class="btn btn--primary" id="survey-next" type="button">Далее →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03: Результаты подбора ============ -->
+      <section class="screen" id="screen-results" aria-label="Результаты подбора">
+        <header class="appbar">
+          <button class="icon-btn" type="button" data-nav="screen-survey" aria-label="Назад к анкете">‹</button>
+          <h1 class="appbar__title">Варианты для вас</h1>
+          <button class="icon-btn theme-toggle" type="button" aria-label="Переключить тему">🌓</button>
+        </header>
+        <div class="content">
+          <p class="hint">ИИ подобрал 3 концепта (демо-данные). Свайпайте карточки →</p>
+          <div class="rail" id="results-rail"><!-- карточки рендерятся из app.js --></div>
+          <p class="hint">Бюджеты — приблизительная оценка ИИ, не расчёт.</p>
+        </div>
+      </section>
+
+      <!-- ============ 04: Маршрут по дням ============ -->
+      <section class="screen" id="screen-itinerary" aria-label="Маршрут поездки">
+        <header class="appbar">
+          <button class="icon-btn" type="button" data-nav="screen-results" aria-label="Назад к вариантам">‹</button>
+          <h1 class="appbar__title">Маршрут поездки</h1>
+          <button class="icon-btn theme-toggle" type="button" aria-label="Переключить тему">🌓</button>
+        </header>
+        <div class="content">
+          <div class="itin-head">
+            <h2 id="itin-concept">Турция · Стамбул</h2>
+            <span class="muted" id="itin-days">7 дней</span>
+          </div>
+          <div class="tabs" id="day-tabs"><!-- вкладки «День 1..N» рендерятся из app.js --></div>
+          <div class="timeline" id="day-content"><!-- таймлайн дня рендерится из app.js --></div>
+        </div>
+        <footer class="budget-panel">
+          <p id="trip-budget">Бюджет поездки (оценка): <b>~70–90 тыс ₽</b></p>
+          <div class="budget-panel__btns">
+            <button class="btn btn--secondary" id="btn-other-day" type="button">🔄 Другой день</button>
+            <button class="btn btn--primary" id="btn-edit" type="button" data-nav="screen-edit">✏️ Редактировать</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ============ 05: Модалка редактирования ============ -->
+    <div class="modal-layer" id="screen-edit" hidden>
+      <button class="modal-backdrop" type="button" data-close-modal aria-label="Закрыть редактирование"></button>
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+        <header class="modal-head">
+          <h2 id="edit-title">✏️ Редактирование · День 2</h2>
+          <button class="icon-btn" type="button" data-close-modal aria-label="Закрыть">✕</button>
+        </header>
+        <div class="modal-body">
+          <h3 class="edit-sub">Текущий пункт · слот «☀️ День»</h3>
+          <div id="edit-current"><!-- текущий пункт рендерится из app.js --></div>
+
+          <h3 class="edit-sub">Вариант от ИИ</h3>
+          <div id="edit-alt"><!-- альтернатива рендерится из app.js --></div>
+          <button class="btn btn--primary" id="btn-replace" type="button">🔀 Заменить на этот</button>
+
+          <hr class="sep">
+
+          <button class="btn btn--secondary" id="btn-note-toggle" type="button">✏️ Добавить заметку</button>
+          <div class="note-area hidden" id="note-area">
+            <label class="hint" for="edit-note">Заметка сохранится в этом дне (демо)</label>
+            <input class="note-input" id="edit-note" type="text" maxlength="160"
+                   placeholder="Например: взять паспорт и наличные">
+            <button class="btn btn--primary" id="btn-save-note" type="button">💾 Сохранить заметку</button>
+          </div>
+
+          <hr class="sep">
+
+          <button class="btn btn--secondary" id="btn-regen" type="button">♻️ Перегенерировать день</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
