@@ -15,12 +15,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app/ ./app/
 COPY miniapp/ ./miniapp/
 
-# Non-root пользователь; /data — точка монтирования Railway Volume (SQLite)
-RUN useradd --create-home appuser \
-    && mkdir -p /data \
-    && chown -R appuser:appuser /app /data
-
-USER appuser
+# /data — точка монтирования Railway Volume (SQLite). Контейнер работает от
+# root: Railway монтирует volume с владельцем root, и non-root пользователь
+# не может создать файл БД (sqlite3.OperationalError: unable to open database file).
+RUN mkdir -p /data
 
 EXPOSE 8080
 
