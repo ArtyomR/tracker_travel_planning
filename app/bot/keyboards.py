@@ -7,8 +7,9 @@ from __future__ import annotations
 from typing import Any
 
 from aiogram.filters.callback_data import CallbackData
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
+from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 
+from app.config import get_settings
 from app.services import survey_service as ss
 
 
@@ -97,14 +98,17 @@ def back_kb() -> InlineKeyboardMarkup:
 
 
 def main_menu_kb() -> InlineKeyboardMarkup:
-    """Главное меню (/start): планирование, поездки, справка."""
-    return InlineKeyboardMarkup(
-        inline_keyboard=[
-            [_btn("🎯 Спланировать поездку", "menu", "plan")],
-            [_btn("📂 Мои поездки", "menu", "trips")],
-            [_btn("ℹ️ Справка", "menu", "help")],
-        ]
-    )
+    """Главное меню (/start): планирование, поездки, справка, демо Mini App."""
+    rows: list[list[InlineKeyboardButton]] = [
+        [_btn("🎯 Спланировать поездку", "menu", "plan")],
+        [_btn("📂 Мои поездки", "menu", "trips")],
+        [_btn("ℹ️ Справка", "menu", "help")],
+    ]
+    # Кнопка открытия прототипа Mini App (§10) — только если задан MINIAPP_URL
+    miniapp_url = get_settings().miniapp_url.strip()
+    if miniapp_url:
+        rows.append([InlineKeyboardButton(text="📱 Демо Mini App", web_app=WebAppInfo(url=miniapp_url))])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
 # --- Шаги анкеты -----------------------------------------------------------------

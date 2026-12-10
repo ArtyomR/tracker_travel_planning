@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     webhook_url: str = ""
     webhook_secret: str = "change-me"
 
+    # Публичный URL прототипа Mini App (§10); пусто = кнопка в меню скрыта
+    miniapp_url: str = ""
+
     # Лимиты ИИ-запросов (§5.6 spec.md)
     ai_session_limit: int = 10
     ai_daily_limit: int = 30

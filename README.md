@@ -19,6 +19,9 @@ Telegram-бот, который через адаптивную пошагову
 - Хранение: SQLite (локально `data/bot.db`, на Railway — volume `/data/bot.db`).
 - Инфраструктура: локально — long polling; на Railway — webhook + healthcheck `/healthz`.
 - Прототип Telegram Mini App — статичный HTML (`miniapp/`, открывается в браузере; §10 spec.md).
+  Дополнение (по решению разработчика, вне §10): прототип также открывается прямо из бота —
+  кнопка «📱 Демо Mini App» в главном меню (задаётся переменной `MINIAPP_URL`) и кнопка чата;
+  данные макета захардкожены, функциональный Mini App — этап 4 (§11).
 
 ## Структура проекта
 
@@ -142,6 +145,7 @@ uv run ruff check .                     # стиль кода
    | `WEBHOOK_SECRET` | произвольная случайная строка | проверяется в заголовке `X-Telegram-Bot-Api-Secret-Token` |
    | `AI_SESSION_LIMIT` | `10` | лимит демо, §5.6 |
    | `AI_DAILY_LIMIT` | `30` | суточный потолок |
+   | `MINIAPP_URL` (опц.) | `https://<user>.github.io/<repo>/miniapp/` | URL прототипа Mini App; кнопка «📱 Демо Mini App» в меню. Пусто = скрыта |
 
 5. **Публичный домен.** Settings → Networking → **Generate Domain**
    (Railway привяжет домен к порту из `EXPOSE`/`PORT`). Скопируйте домен в `WEBHOOK_URL` (шаг 4).
@@ -199,6 +203,7 @@ Railway Variables; секреты в репозиторий не попадаю�
 | `AI_TIMEOUT_SELECTION` | `60` | Таймаут запроса подбора концептов, сек (§5.5) |
 | `AI_TIMEOUT_ITINERARY` | `90` | Таймаут запроса маршрута, сек (§5.5) |
 | `AI_TOTAL_SLA` | `120` | Общий SLA ответа пользователю, сек (§5.5) |
+| `MINIAPP_URL` | пусто | Публичный URL прототипа Mini App (§10); если задан — в главном меню появляется кнопка «📱 Демо Mini App» |
 | `LOG_LEVEL` | `INFO` | Уровень логирования (stdout) |
 | `PORT` | `8080` | Порт HTTP-сервера webhook; на Railway задаётся автоматически |
 
